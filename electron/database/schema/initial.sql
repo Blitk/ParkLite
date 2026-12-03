@@ -94,3 +94,16 @@ INSERT OR IGNORE INTO settings (
     'ParkLite',
     10
 );
+
+INSERT OR IGNORE INTO parking_spaces (code)
+VALUES
+    ('V01'),
+    ('V02'),
+    ('V03'),
+    ('V04'),
+    ('V05'),
+    ('V06'),
+    ('V07'),
+    ('V08'),
+    ('V09'),
+    ('V10');
