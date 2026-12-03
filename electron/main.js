@@ -1,4 +1,4 @@
-
+const { initializeDatabase } = require('./database');
 const { app, BrowserWindow } = require('electron');
 const path = require('path');
 
@@ -23,6 +23,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+    initializeDatabase();
     createWindow();
 
     app.on('activate', () => {
