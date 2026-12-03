@@ -4,11 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>ParkLite</title>
 
@@ -19,18 +15,68 @@
 
     <main class="container">
 
-        <h1>ParkLite</h1>
+        <header>
+            <h1>ParkLite</h1>
+            <p>Gestão simples de estacionamentos</p>
+        </header>
 
-        <p>
-            Gestão simples de estacionamentos.
-        </p>
+        <section class="panel">
 
-        <div class="status">
-            <span class="indicator"></span>
-            Sistema iniciado
-        </div>
+            <h2>Entrada de veículo</h2>
 
-        <p id="app-version"></p>
+            <form id="entry-form">
+
+                <div class="field">
+                    <label for="plate">Placa</label>
+                    <input
+                        type="text"
+                        id="plate"
+                        maxlength="8"
+                        placeholder="ABC1D23"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="model">Modelo</label>
+                    <input
+                        type="text"
+                        id="model"
+                        placeholder="Ex.: Honda Civic"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="color">Cor</label>
+                    <input
+                        type="text"
+                        id="color"
+                        placeholder="Ex.: Preto"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="vehicle-type">Tipo de veículo</label>
+
+                    <select id="vehicle-type">
+                        <option value="CAR">Carro</option>
+                        <option value="MOTORCYCLE">Moto</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Registrar entrada
+                </button>
+
+            </form>
+
+            <div id="feedback" role="status"></div>
+
+        </section>
+
+        <footer>
+            ParkLite v1.0.0
+        </footer>
 
     </main>
 
