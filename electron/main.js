@@ -1,5 +1,6 @@
 const { initializeDatabase } = require('./database');
 const { app, BrowserWindow } = require('electron');
+const { registerParkingHandlers } = require('./ipc/parking');
 const path = require('path');
 
 function createWindow() {
@@ -24,6 +25,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
     initializeDatabase();
+    registerParkingHandlers();
     createWindow();
 
     app.on('activate', () => {
