@@ -109,6 +109,62 @@ function registerParkingHandlers() {
 
         return registerEntry();
     });
+
+    
+    // Consultar veículos estacionados
+    ipcMain.handle('parking:list-active', async () => {
+
+        const db = getDatabase();
+
+        return db.prepare(`
+            SELECT
+                session.id AS session_id,
+                vehicle.plate,
+                vehicle.model,
+                vehicle.color,
+                vehicle.vehicle_type,
+                space.code AS space,
+                session.entry_at
+
+            FROM parking_sessions session
+
+            INNER JOIN vehicles vehicle
+                ON vehicle.id = session.vehicle_id
+
+            LEFT JOIN parking_spaces space
+                ON space.id = session.parking_space_id
+
+            WHERE session.status = 'ACTIVE'
+
+            ORDER BY session.entry_at ASC
+        `).all();
+    });
+
+
+    // Consultar resumo do estacionamento
+    ipcMain.handle('parking:get-summary', async () => {
+
+        const db = getDatabase();
+
+        const capacity = db.prepare(`
+            SELECT COUNT(*) AS total
+            FROM parking_spaces
+            WHERE active = 1
+        `).get().total;
+
+        const occupied = db.prepare(`
+            SELECT COUNT(*) AS total
+            FROM parking_sessions
+            WHERE status = 'ACTIVE'
+        `).get().total;
+
+        return {
+            capacity,
+            occupied,
+            available: capacity - occupied
+        };
+    });
+
 }
 
 module.exports = {
